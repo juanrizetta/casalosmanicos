@@ -1,6 +1,6 @@
-# Walkthrough: Casa Rural Los Manicos
+# Walkthrough: Casa Los Manicos
 
-Este documento detalla el funcionamiento, la estructura y las características de la nueva web para el alojamiento turístico "Casa Rural Los Manicos".
+Este documento detalla el funcionamiento, la estructura y las características de la nueva web para el alojamiento turístico "Casa Los Manicos".
 
 ## 1. Estructura del Proyecto
 - `public/`: Contiene los archivos de la web (HTML, CSS y JS).
@@ -19,7 +19,7 @@ Para configurar tu VPS, sigue estos pasos:
 No necesitas editar el código HTML para cambiar lo básico. Abre [config.js](public/js/config.js) y verás una estructura como esta:
 ```javascript
 const CONFIG = {
-    title: "Casa Rural Los Manicos",
+    title: "Casa Los Manicos",
     tagline: "Tu Refugio en Moratalla",
     // ...
 }

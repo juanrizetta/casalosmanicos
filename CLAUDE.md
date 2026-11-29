@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Static website for a rural lodging ("Casa Rural Los Manicos", Moratalla, Murcia), plus shell scripts that provision an Ubuntu VPS (Nginx + Let's Encrypt) to serve it. No build step, no package manager, no test suite — vanilla HTML/CSS/JS served directly.
+Static website for a rural lodging ("Casa Los Manicos", Moratalla, Murcia), plus shell scripts that provision an Ubuntu VPS (Nginx + Let's Encrypt) to serve it. No build step, no package manager, no test suite — vanilla HTML/CSS/JS served directly.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ bash scripts/setup_vps.sh
 
 # Cache-bust after CSS/JS edits: bump the ?v= in index.html's
 #   <link rel="stylesheet" href="css/styles.css?v=1.5">
-#   <script src="js/config.js?v=1.3" defer></script>
+#   <script src="js/config.js?v=1.4" defer></script>
 ```
 
 ## Editing notes
