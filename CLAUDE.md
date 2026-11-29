@@ -18,10 +18,10 @@ Static website for a rural lodging ("Casa Rural Los Manicos", Moratalla, Murcia)
 
 The site is deployed by `git pull` on the VPS — there is no CI/CD or build artifact.
 
-- [scripts/setup_vps.sh](scripts/setup_vps.sh) is **idempotent** and does the full bootstrap: creates user `juanri`, installs Nginx/UFW/Certbot, clones the repo to `/home/juanri/appl/casalosmanicos`, symlinks `/var/www/casalosmanicos.es` → `public/`, writes a base Nginx config (skipped if Certbot has already taken over the file), requests/renews the LE cert, and installs a weekly cron for `refresh_cert.sh`.
+- [scripts/setup_vps.sh](scripts/setup_vps.sh) is **idempotent** and does the full bootstrap: creates user `juanri`, installs Nginx/UFW/Certbot, clones the repo to `/home/juanri/appl/casalosmanicos`, symlinks `/var/www/casalosmanicos.es` → `public/`, writes a base Nginx config (skipped if Certbot has already taken over the file), requests/renews the LE cert, and relies on the system `certbot.timer` for renewal (with a deploy hook in `/etc/letsencrypt/renewal-hooks/deploy/` that reloads Nginx). It also removes the legacy root cron for `refresh_cert.sh`, which no longer exists.
 - The symlink is the deploy mechanism: a `git pull` on the VPS instantly updates the live site. There is no copy step.
-- Requires `GITHUB_TOKEN` exported before running (used to clone via HTTPS).
-- Domain in script is `casalosmanicos.es` (note: README/meta tags reference `.com` — script is the source of truth for what's actually deployed).
+- Git access uses a read-only SSH deploy key (`~juanri/.ssh/id_ed25519_casalosmanicos_deploy`, host alias `github-casalosmanicos`). On first run the script prints the key and exits; add it under the repo's Deploy keys and re-run. Never reintroduce tokens in clone URLs — they end up in `.git/config`.
+- Domain is `casalosmanicos.es` (script, meta tags and README all agree).
 
 ## Common commands
 
@@ -30,17 +30,16 @@ The site is deployed by `git pull` on the VPS — there is no CI/CD or build art
 cd public && python3 -m http.server 8000
 
 # Provision/refresh the VPS (run on the server, not locally):
-export GITHUB_TOKEN='...'
 bash scripts/setup_vps.sh
 
 # Cache-bust after CSS/JS edits: bump the ?v= in index.html's
-#   <link rel="stylesheet" href="css/styles.css?v=1.4">
-#   <script src="js/config.js?v=1.2" defer></script>
+#   <link rel="stylesheet" href="css/styles.css?v=1.5">
+#   <script src="js/config.js?v=1.3" defer></script>
 ```
 
 ## Editing notes
 
 - Content changes → edit `public/js/config.js` only.
 - Layout/behavior changes → the inline `<script>` at the bottom of `index.html` (not a separate file).
-- The Google Calendar integration is gated by `CONFIG.calendar.show`; the `apiKey` currently committed in `config.js` is a real key restricted to this domain — be aware before rotating or exposing.
+- The Google Calendar integration is gated by `CONFIG.calendar.show`; `config.js` holds a placeholder `apiKey`; a real key was committed in past history, so treat that one as exposed.
 - The contact form uses Formspree; the form ID lives in `CONFIG.contact.formspreeId`. If empty, the JS falls back to a `mailto:` link.

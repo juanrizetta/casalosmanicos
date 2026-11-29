@@ -11,9 +11,9 @@ Este documento detalla el funcionamiento, la estructura y las características d
 ## 2. Inicialización del VPS
 Para configurar tu VPS, sigue estos pasos:
 1. Sube el archivo [setup_vps.sh](scripts/setup_vps.sh) a tu servidor.
-2. Exporta tu token: `export GITHUB_TOKEN='tu_token'`.
-3. Ejecuta: `bash scripts/setup_vps.sh`.
-4. El script creará el usuario **juanri**, configurará Git para sincronizar el repo mediante el token y creará un **enlace simbólico** de la web. De esta forma, cada vez que hagas un `git pull` en el servidor, la web se actualizará automáticamente.
+2. Ejecuta: `bash scripts/setup_vps.sh`. La primera vez mostrará una *deploy key* SSH y se detendrá.
+3. Añade esa clave en GitHub → repositorio → **Settings → Deploy keys** (solo lectura) y vuelve a ejecutar el script.
+4. El script creará el usuario **juanri**, configurará Git para sincronizar el repo mediante la deploy key y creará un **enlace simbólico** de la web. De esta forma, cada vez que hagas un `git pull` en el servidor, la web se actualizará automáticamente.
 
 ## 3. Personalización Fácil (config.js)
 No necesitas editar el código HTML para cambiar lo básico. Abre [config.js](public/js/config.js) y verás una estructura como esta:
