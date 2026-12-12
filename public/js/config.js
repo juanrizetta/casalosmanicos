@@ -68,7 +68,7 @@ const CONFIG = {
                 name: "Condiciones",
                 ranges: [
                     { persons: "Estancia mínima", price: "2 noches" },
-                    { persons: "Fiestas (Tambor, Vaca)", price: "+20 €/noche" },
+                    { persons: "Fiestas y Navidad", price: "+20 €/noche" },
                     { persons: "Mascotas (consultar)", price: "20 €/estancia" },
                     { persons: "Fianza (en efectivo)", price: "150 €" }
                 ]
