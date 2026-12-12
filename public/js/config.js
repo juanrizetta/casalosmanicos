@@ -21,9 +21,12 @@ const CONFIG = {
             title: "Interiores de Ensueño",
             text: "Espacios abiertos, luz natural y mobiliario de alta calidad para una estancia de lujo.",
             images: [
-                "assets/interior_1.png",
-                "assets/interior_2.png",
-                "assets/interior_3.png"
+                "assets/interior_1.jpg",
+                "assets/interior_2.jpg",
+                "assets/interior_3.jpg",
+                "assets/interior_4.jpg",
+                "assets/interior_5.jpg",
+                "assets/interior_6.png"
             ]
         },
         {

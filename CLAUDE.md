@@ -11,7 +11,7 @@ Static website for a rural lodging ("Casa Los Manicos", Moratalla, Murcia), plus
 - [public/index.html](public/index.html) is the single page. It contains all markup **and** a large inline `<script>` (around line 329 onward) that does all rendering: `initApp`, `initCarousels`, `initPricing`, `initCalendar`, `sendEmail`, `moveSlide`/`setSlide`. There is no module bundler — the inline script reads the global `CONFIG` object.
 - [public/js/config.js](public/js/config.js) is the **only** content source. Editing copy, prices, images, contact info, Formspree ID, or Google Calendar credentials is done here — `index.html` should not be edited for content changes. The carousels grid (`#carousel-grid`), the pricing tables, hero text, etc. are all injected at runtime from `CONFIG`.
 - [public/css/styles.css](public/css/styles.css) — single stylesheet. Cache-busted via `?v=` query param in the `<link>`/`<script>` tags in `index.html`; bump these when shipping CSS/JS changes that need to invalidate browser caches.
-- [public/assets/](public/assets/) — image filenames are referenced literally from `config.js` (`assets/interior_1.png`, etc.). Replacing images means either keeping the same filenames or updating `config.js`.
+- [public/assets/](public/assets/) — image filenames are referenced literally from `config.js` (`assets/interior_1.jpg`, etc.). Replacing images means either keeping the same filenames or updating `config.js`.
 - External runtime deps (loaded from CDN in `index.html`): FullCalendar 6.1.10 + its Google Calendar plugin, Formspree (for the contact form). No npm install, no lockfile.
 
 ## Deployment model
