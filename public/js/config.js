@@ -18,8 +18,8 @@ const CONFIG = {
     sections: [
         {
             id: "servicios-interior",
-            title: "Interiores de Ensueño",
-            text: "Espacios abiertos, luz natural y mobiliario de alta calidad para una estancia de lujo.",
+            title: "El encanto de una casa de pueblo",
+            text: "Una casa tradicional en el casco antiguo de Moratalla, reformada para que tengas todas las comodidades sin perder su esencia.",
             images: [
                 "assets/interior_1.jpg",
                 "assets/interior_2.jpg",
