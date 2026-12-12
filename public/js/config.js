@@ -26,7 +26,12 @@ const CONFIG = {
                 "assets/interior_3.jpg",
                 "assets/interior_4.jpg",
                 "assets/interior_5.jpg",
-                "assets/interior_6.png"
+                "assets/interior_6.png",
+                "assets/interior_7.jpg",
+                "assets/interior_8.jpg",
+                "assets/room_1.jpg",
+                "assets/room_2.jpg",
+                "assets/room_3.jpg"
             ]
         },
         {
@@ -36,17 +41,9 @@ const CONFIG = {
             images: [
                 "assets/exterior_1.png",
                 "assets/exterior_2.png",
-                "assets/exterior_3.png"
-            ]
-        },
-        {
-            id: "servicios-habitaciones",
-            title: "Descanso Absoluto",
-            text: "Habitaciones diseñadas para el confort máximo con ropa de cama premium y silencio total.",
-            images: [
-                "assets/room_1.png",
-                "assets/room_2.png",
-                "assets/room_3.png"
+                "assets/exterior_3.png",
+                "assets/pueblo_1.webp",
+                "assets/pueblo_2.webp"
             ]
         }
     ],
