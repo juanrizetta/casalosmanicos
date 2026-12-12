@@ -4,31 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casa Los Manicos | Alojamiento Turístico Único</title>
+    <title>Casa Los Manicos | Alojamiento turístico en Moratalla, Murcia</title>
     <!-- Meta Descriptions -->
     <meta name="description"
-        content="Disfruta de una estancia inolvidable en Casa Los Manicos. Diseño moderno, todas las comodidades y un entorno espectacular.">
+        content="Casa de pueblo completa en el casco antiguo de Moratalla, junto al Castillo y con vistas a la sierra. Hasta 6 personas, mascotas bienvenidas.">
     <!-- Open Graph Data -->
-    <meta property="og:title" content="Casa Los Manicos | Alojamiento Turístico Único">
+    <meta property="og:title" content="Casa Los Manicos | Alojamiento turístico en Moratalla, Murcia">
     <meta property="og:description"
-        content="Disfruta de una estancia inolvidable en Casa Los Manicos. Diseño moderno, todas las comodidades y un entorno espectacular.">
+        content="Casa de pueblo completa en el casco antiguo de Moratalla, junto al Castillo y con vistas a la sierra. Hasta 6 personas, mascotas bienvenidas.">
     <meta property="og:image" content="https://casalosmanicos.es/assets/hero.png">
     <meta property="og:url" content="https://casalosmanicos.es">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Casa Los Manicos">
     <!-- X/Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Casa Los Manicos | Alojamiento Turístico Único">
+    <meta name="twitter:title" content="Casa Los Manicos | Alojamiento turístico en Moratalla, Murcia">
     <meta name="twitter:description"
-        content="Disfruta de una estancia inolvidable en Casa Los Manicos. Diseño moderno, todas las comodidades y un entorno espectacular.">
+        content="Casa de pueblo completa en el casco antiguo de Moratalla, junto al Castillo y con vistas a la sierra. Hasta 6 personas, mascotas bienvenidas.">
     <meta name="twitter:image" content="https://casalosmanicos.es/assets/hero.png">
     <!-- Favicon Support -->
     <link rel="icon" href="assets/hero.png" type="image/x-icon">
     <!-- Styles & Dependencies -->
-    <link rel="stylesheet" href="css/styles.css?v=1.5">
+    <link rel="stylesheet" href="css/styles.css?v=1.6">
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
     <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/google-calendar@6.1.10/index.global.min.js'></script>
-    <script src="js/config.js?v=1.7" defer></script>
+    <script src="js/config.js?v=1.14" defer></script>
 </head>
 
 <body>
@@ -231,15 +231,14 @@
         <section id="precios" style="background: var(--accent); padding: 100px 0;">
             <div class="container">
                 <h2 style="text-align: center; margin-bottom: 20px;" id="pricing-title">Tarifas y Disponibilidad</h2>
-                <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted);" id="pricing-desc">Precios
-                    por noche diseñados para adaptarse a tu grupo. Estancia mínima: 2 noches.</p>
+                <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted);" id="pricing-desc">Precio por noche para la casa completa.</p>
 
                 <div id="pricing-grid" class="pricing-grid">
                     <!-- Data will be injected here by config.js logic -->
                 </div>
 
-                <div class="pricing-footer">
-                    <p>* Los precios pueden variar en puentes y festivos especiales. Consúltanos directamente.</p>
+                <div class="pricing-footer" id="pricing-footer" hidden>
+                    <p id="pricing-footer-text"></p>
                 </div>
             </div>
         </section>
@@ -346,7 +345,7 @@
                 }
 
                 // Update Title and Logo
-                document.title = `${CONFIG.title} | Alojamiento Turístico Único`;
+                document.title = `${CONFIG.title} | Alojamiento turístico en Moratalla, Murcia`;
                 const logo = document.querySelector('.logo');
                 if (logo) logo.innerText = CONFIG.title.toUpperCase();
 
@@ -366,6 +365,13 @@
                 if (CONFIG.pricing) {
                     if (priceTitle) priceTitle.innerText = CONFIG.pricing.title;
                     if (priceDesc) priceDesc.innerText = CONFIG.pricing.description;
+
+                    const priceFooter = document.getElementById('pricing-footer');
+                    const priceFooterText = document.getElementById('pricing-footer-text');
+                    if (priceFooter && priceFooterText && CONFIG.pricing.footer) {
+                        priceFooterText.innerText = CONFIG.pricing.footer;
+                        priceFooter.hidden = false;
+                    }
                 }
 
                 // Render contact info from CONFIG

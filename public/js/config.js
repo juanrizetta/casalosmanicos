@@ -4,7 +4,7 @@
 const CONFIG = {
     title: "Casa Los Manicos",
     tagline: "Tu Refugio en Moratalla",
-    description: "Encanto rural y confort en el centro histórico. El descanso que buscas, a un paso del Castillo. Ideal para 6 personas",
+    description: "Una casa de pueblo en pleno casco antiguo de Moratalla, a un paso del Castillo y con vistas a la sierra. Despierta frente al valle, pasea por sus calles empedradas y vuelve a un hogar que se siente como el tuyo. Encanto de pueblo, comodidades de hoy.",
 
     // Contact Information
     contact: {
@@ -51,23 +51,31 @@ const CONFIG = {
     // Pricing Information
     pricing: {
         title: "Tarifas y Disponibilidad",
-        description: "Precios por noche diseñados para adaptarse a tu grupo. Estancia mínima: 2 noches. Temporada Alta: Julio, Agosto, Semana Santa, Nochevieja, Nochebuena y Puentes completos",
+        description: "Precio por noche para la casa completa. Limpieza, ropa de cama y toallas incluidas. Sin gastos extra.",
+        // Each entry is a card: a title plus rows of { persons: label, price: value }
         seasons: [
             {
-                name: "Temporada Baja",
+                name: "Precio por noche",
                 ranges: [
-                    { persons: "De 1 a 4 personas", price: "120€" },
-                    { persons: "De 5 a 6 personas", price: "150€" }
+                    { persons: "1 o 2 personas", price: "80 €" },
+                    { persons: "3 personas", price: "100 €" },
+                    { persons: "4 personas", price: "120 €" },
+                    { persons: "5 personas", price: "140 €" },
+                    { persons: "6 personas", price: "160 €" }
                 ]
             },
             {
-                name: "Temporada Alta",
+                name: "Condiciones",
                 ranges: [
-                    { persons: "De 1 a 4 personas", price: "150€" },
-                    { persons: "De 5 a 6 personas", price: "180€" }
+                    { persons: "Estancia mínima", price: "2 noches" },
+                    { persons: "Fiestas (Tambor, Vaca)", price: "+20 €/noche" },
+                    { persons: "Mascotas (consultar)", price: "20 €/estancia" },
+                    { persons: "Fianza (en efectivo)", price: "150 €" }
                 ]
             }
-        ]
+        ],
+        // Note shown below the cards; leave empty ("") to hide it
+        footer: "La fianza se paga en efectivo a la llegada y se devuelve al dejar el alojamiento, tras revisar que todo está correcto."
     },
 
     // Google Calendar Integration

@@ -282,6 +282,7 @@ header.scrolled {
     text-align: right;
     color: var(--primary);
     font-size: 1.25rem;
+    white-space: nowrap;
 }
 
 .pricing-footer {
