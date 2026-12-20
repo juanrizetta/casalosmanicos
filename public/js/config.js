@@ -59,23 +59,30 @@ const CONFIG = {
                 ranges: [
                     { persons: "1 o 2 personas", price: "80 €" },
                     { persons: "3 personas", price: "100 €" },
-                    { persons: "4 personas", price: "120 €" },
-                    { persons: "5 personas", price: "140 €" },
-                    { persons: "6 personas", price: "160 €" }
+                    { persons: "4 personas", price: "115 €" },
+                    { persons: "5 personas", price: "130 €" },
+                    { persons: "6 personas", price: "140 €" }
+                ]
+            },
+            {
+                name: "Descuentos",
+                ranges: [
+                    { persons: "4 o 5 noches", price: "−15 %" },
+                    { persons: "6 noches o más", price: "−20 %" }
                 ]
             },
             {
                 name: "Condiciones",
                 ranges: [
                     { persons: "Estancia mínima", price: "2 noches" },
-                    { persons: "Fiestas y Navidad", price: "+20 €/noche" },
+                    { persons: "Fiestas y Navidad", price: "+25 €/noche" },
                     { persons: "Mascotas (consultar)", price: "20 €/estancia" },
-                    { persons: "Fianza (en efectivo)", price: "150 €" }
+                    { persons: "Fianza", price: "150 €" }
                 ]
             }
         ],
         // Note shown below the cards; leave empty ("") to hide it
-        footer: "La fianza se paga en efectivo a la llegada y se devuelve al dejar el alojamiento, tras revisar que todo está correcto."
+        footer: "Descuentos no aplicables en fiestas y Navidad. La fianza se paga a la llegada y se devuelve en 24-48 h, una vez comprobado que todo está correcto."
     },
 
     // Google Calendar Integration
