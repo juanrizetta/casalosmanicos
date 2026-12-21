@@ -67,8 +67,8 @@ const CONFIG = {
             {
                 name: "Descuentos",
                 ranges: [
-                    { persons: "4 o 5 noches", price: "−15 %" },
-                    { persons: "6 noches o más", price: "−20 %" }
+                    { persons: "4 o 5 noches", price: "−10 %" },
+                    { persons: "6 noches o más", price: "−15 %" }
                 ]
             },
             {
